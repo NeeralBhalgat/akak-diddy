@@ -1,0 +1,15 @@
+# One-click deploy: one public URL for the whole app (API + frontend).
+# Deploy: connect this repo to Render → New Web Service → use this file or set:
+#   Build: npm install && npm run build
+#   Start: npm start
+#   Root: akak-diddy (or repo root if akak-diddy is the repo)
+
+services:
+  - type: web
+    name: akak-diddy
+    env: node
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
